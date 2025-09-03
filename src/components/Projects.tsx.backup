@@ -1,0 +1,241 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Link as RouterLink } from 'react-router-dom';
+import { ProjectCard } from './projects/ProjectCard';
+
+// Mock data for demonstration
+const mockRepositories = [
+  {
+    name: 'MeetSpot',
+    description: 'A modern social networking platform for connecting people with similar interests',
+    html_url: 'https://github.com/JasonRobertDestiny/MeetSpot',
+    language: 'JavaScript',
+    stargazers_count: 338,
+    forks_count: 45,
+    topics: ['react', 'nodejs', 'mongodb', 'social-media'],
+    homepage: 'https://meetspot-demo.herokuapp.com',
+    created_at: '2023-06-15T10:30:00Z',
+    updated_at: '2024-01-15T10:30:00Z'
+  },
+  {
+    name: 'AI-Code-Reviewer',
+    description: 'AI-powered code review tool that helps developers write better code',
+    html_url: 'https://github.com/JasonRobertDestiny/AI-Code-Reviewer',
+    language: 'Python',
+    stargazers_count: 156,
+    forks_count: 23,
+    topics: ['ai', 'machine-learning', 'python', 'code-review'],
+    homepage: null,
+    updated_at: '2024-01-10T14:20:00Z'
+  },
+  {
+    name: 'Blockchain-Voting-System',
+    description: 'Secure and transparent voting system built on blockchain technology',
+    html_url: 'https://github.com/JasonRobertDestiny/Blockchain-Voting-System',
+    language: 'Solidity',
+    stargazers_count: 89,
+    forks_count: 12,
+    topics: ['blockchain', 'solidity', 'voting', 'ethereum'],
+    homepage: null,
+    updated_at: '2024-01-05T09:15:00Z'
+  },
+  {
+    name: 'React-UI-Components',
+    description: 'A comprehensive library of reusable React UI components for modern web applications',
+    html_url: 'https://github.com/JasonRobertDestiny/React-UI-Components',
+    language: 'TypeScript',
+    stargazers_count: 234,
+    forks_count: 34,
+    topics: ['react', 'typescript', 'ui-components', 'design-system'],
+    homepage: 'https://react-ui-components-demo.netlify.app',
+    updated_at: '2024-01-12T16:45:00Z'
+  },
+  {
+    name: 'Data-Visualization-Dashboard',
+    description: 'Interactive dashboard for data visualization with real-time analytics',
+    html_url: 'https://github.com/JasonRobertDestiny/Data-Visualization-Dashboard',
+    language: 'JavaScript',
+    stargazers_count: 127,
+    forks_count: 18,
+    topics: ['d3js', 'data-visualization', 'dashboard', 'analytics'],
+    homepage: 'https://data-viz-dashboard-demo.netlify.app',
+    updated_at: '2024-01-08T11:30:00Z'
+  },
+  {
+    name: 'Mobile-Weather-App',
+    description: 'Cross-platform mobile weather application with location-based forecasts',
+    html_url: 'https://github.com/JasonRobertDestiny/Mobile-Weather-App',
+    language: 'TypeScript',
+    stargazers_count: 78,
+    forks_count: 9,
+    topics: ['react-native', 'typescript', 'weather', 'mobile'],
+    homepage: null,
+    updated_at: '2024-01-03T13:20:00Z'
+  }
+];
+
+export function Projects() {
+  const [filters, setFilters] = React.useState({
+    language: '',
+    sortBy: 'stars' as 'stars' | 'updated' | 'created',
+    search: '',
+  });
+
+  const filteredRepositories = React.useMemo(() => {
+    let filtered = [...mockRepositories];
+
+    // Filter by language
+    if (filters.language) {
+      filtered = filtered.filter(repo => repo.language === filters.language);
+    }
+
+    // Filter by search
+    if (filters.search) {
+      filtered = filtered.filter(repo => 
+        repo.name.toLowerCase().includes(filters.search.toLowerCase()) ||
+        repo.description?.toLowerCase().includes(filters.search.toLowerCase())
+      );
+    }
+
+    // Sort
+    switch (filters.sortBy) {
+      case 'stars':
+        filtered.sort((a, b) => b.stargazers_count - a.stargazers_count);
+        break;
+      case 'updated':
+        filtered.sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
+        break;
+      case 'created':
+        filtered.sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
+        break;
+    }
+
+    return filtered;
+  }, [filters]);
+
+  const languages = Array.from(new Set(mockRepositories.map(repo => repo.language).filter(Boolean)));
+
+  return (
+    <section id="projects" className="py-20">
+      <div className="container mx-auto px-6">
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-4xl font-bold mb-4">
+            <span className="gradient-text">My Projects</span>
+          </h2>
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-6">
+            A collection of my open-source projects and contributions. Each project represents 
+            my passion for creating innovative solutions.
+          </p>
+          <div className="flex justify-center">
+            <RouterLink
+              to="/showcase"
+              className="btn-primary"
+            >
+              View All Projects
+            </RouterLink>
+          </div>
+        </motion.div>
+
+        {/* Stats */}
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
+        >
+          <div className="bg-github-dark-secondary p-6 rounded-xl text-center">
+            <div className="text-3xl font-bold gradient-text mb-2">{mockRepositories.length}</div>
+            <div className="text-gray-400">Total Projects</div>
+          </div>
+          <div className="bg-github-dark-secondary p-6 rounded-xl text-center">
+            <div className="text-3xl font-bold gradient-text mb-2">
+              {mockRepositories.reduce((sum, repo) => sum + repo.stargazers_count, 0)}
+            </div>
+            <div className="text-gray-400">GitHub Stars</div>
+          </div>
+          <div className="bg-github-dark-secondary p-6 rounded-xl text-center">
+            <div className="text-3xl font-bold gradient-text mb-2">
+              {mockRepositories.reduce((sum, repo) => sum + repo.forks_count, 0)}
+            </div>
+            <div className="text-gray-400">Total Forks</div>
+          </div>
+        </motion.div>
+
+        {/* Filters */}
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mb-8"
+        >
+          <div className="flex flex-col md:flex-row gap-4">
+            <select
+              value={filters.language}
+              onChange={(e) => setFilters(prev => ({ ...prev, language: e.target.value }))}
+              className="bg-github-dark-secondary border border-github-dark-border rounded-lg px-4 py-2 text-white focus:outline-none focus:border-github-blue"
+            >
+              <option value="">All Languages</option>
+              {languages.map(language => (
+                <option key={language} value={language}>{language}</option>
+              ))}
+            </select>
+            <select
+              value={filters.sortBy}
+              onChange={(e) => setFilters(prev => ({ ...prev, sortBy: e.target.value as any }))}
+              className="bg-github-dark-secondary border border-github-dark-border rounded-lg px-4 py-2 text-white focus:outline-none focus:border-github-blue"
+            >
+              <option value="stars">Sort by Stars</option>
+              <option value="updated">Sort by Updated</option>
+              <option value="created">Sort by Created</option>
+            </select>
+            <input
+              type="text"
+              placeholder="Search projects..."
+              value={filters.search}
+              onChange={(e) => setFilters(prev => ({ ...prev, search: e.target.value }))}
+              className="bg-github-dark-secondary border border-github-dark-border rounded-lg px-4 py-2 text-white focus:outline-none focus:border-github-blue flex-1"
+            />
+          </div>
+        </motion.div>
+
+        {/* Projects Grid */}
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filteredRepositories.map((project, index) => (
+            <motion.div
+              key={project.name}
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 * index }}
+            >
+              <ProjectCard 
+                project={project} 
+                featured={index === 0 && filters.language === '' && filters.search === ''}
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {filteredRepositories.length === 0 && (
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            className="text-center py-12"
+          >
+            <p className="text-gray-400 text-lg">No projects found matching your criteria.</p>
+          </motion.div>
+        )}
+      </div>
+    </section>
+  );
+}

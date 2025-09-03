@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-github-dark text-gray-100;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-github-dark-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-github-dark-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-github-blue text-white;
+  }
+
+  /* Smooth transitions */
+  * {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-github-blue via-purple-500 to-github-blue bg-clip-text text-transparent;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply px-6 py-3 bg-github-blue text-white rounded-lg font-medium hover:bg-blue-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-github-blue/25;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border border-github-dark-border text-gray-300 rounded-lg font-medium hover:bg-github-dark-secondary hover:border-gray-600 transform hover:scale-105 transition-all duration-200;
+  }
+
+  /* Project card */
+  .project-card {
+    @apply bg-github-dark-secondary border border-github-dark-border rounded-xl p-6 hover:border-github-blue transition-all duration-300 hover:shadow-lg hover:shadow-github-blue/10;
+  }
+
+  /* Skill badge */
+  .skill-badge {
+    @apply px-3 py-1 rounded-full text-sm font-medium bg-github-dark-secondary border border-github-dark-border hover:border-github-blue transition-colors duration-200;
+  }
+
+  /* Animated gradient border */
+  .gradient-border {
+    @apply relative bg-github-dark-secondary;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl p-0.5 bg-gradient-to-r from-github-blue via-purple-500 to-github-blue -z-10;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: subtract;
+  }
+
+  /* Loading animation */
+  .loading-dots {
+    @apply inline-flex space-x-1;
+  }
+
+  .loading-dots span {
+    @apply w-2 h-2 bg-github-blue rounded-full animate-bounce;
+  }
+
+  .loading-dots span:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .loading-dots span:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  /* Code block styling */
+  .code-block {
+    @apply bg-github-dark-secondary border border-github-dark-border rounded-lg p-4 font-mono text-sm overflow-x-auto;
+  }
+
+  /* Link styles */
+  .link-hover {
+    @apply text-github-blue hover:text-blue-400 underline-offset-4 hover:underline transition-all duration-200;
+  }
+
+  /* Section animations */
+  .section-fade-in {
+    @apply opacity-0 translate-y-8 transition-all duration-1000 ease-out;
+  }
+
+  .section-fade-in.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+@layer utilities {
+  /* Text shadow utilities */
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Glow effects */
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(9, 105, 218, 0.5);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(130, 80, 223, 0.5);
+  }
+
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}

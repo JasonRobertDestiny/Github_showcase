@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Project Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>My GitHub Project Showcase</h1>
+        <nav>
+            <ul>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#projects-3d">3D Projects</a></li>
+                <li><a href="#visualization">Data Visualization</a></li>
+                <li><a href="#recommendations">Recommendations</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="projects">
+            <h2>Project List</h2>
+            <div id="projects-container">
+                <!-- Projects will be loaded dynamically with JavaScript -->
+                <p>Loading...</p>
+            </div>
+        </section>
+
+        <section id="projects-3d">
+            <h2>3D Project Showcase</h2>
+            <div id="projects-3d-viewer">
+                <!-- 3D projects viewer -->
+                <p>Loading 3D viewer...</p>
+            </div>
+        </section>
+
+        <section id="visualization">
+            <h2>Contribution Data Visualization</h2>
+            <div id="chart-container">
+                <!-- Charts will be generated dynamically with JavaScript -->
+                <p>Loading chart...</p>
+            </div>
+        </section>
+
+        <section id="recommendations">
+            <h2>Recommended Projects</h2>
+            <div id="recommendations-container">
+                <!-- Recommended projects will be loaded dynamically with JavaScript -->
+                <p>Analyzing...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My GitHub Project Showcase</p>
+    </footer>
+
+    <!-- Include Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Include Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Include main script -->
+    <script src="script.js"></script>
+    
+    <!-- Include 3D projects viewer -->
+    <script src="3d-projects.js"></script>
+    
+    <!-- Include visualization script -->
+    <script src="visualization.js"></script>
+    
+    <!-- Include recommendations script -->
+    <script src="recommendations.js"></script>
+</body>
+</html>
