@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link as RouterLink } from 'react-router-dom';
 import { ProjectCard } from './projects/ProjectCard';
-import { useGitHubRepositories } from '../hooks/useGitHub';
+import { useBackendRepositories } from '../services/backend';
 import { LoadingSpinner } from './ui/LoadingSpinner';
 import { ErrorMessage } from './ui/ErrorMessage';
 
@@ -13,7 +13,7 @@ export function Projects() {
     search: '',
   });
 
-  const { data: repositories, isLoading, error } = useGitHubRepositories();
+  const { data: repositories, isLoading, error } = useBackendRepositories();
 
   const filteredRepositories = React.useMemo(() => {
     if (!repositories) return [];
